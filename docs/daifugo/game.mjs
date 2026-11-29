@@ -5,11 +5,12 @@ import {shouldAutoPass} from './auto-pass.mjs?v=27';
 import {playerRank,revivalOrder} from './early-result.mjs?v=28';
 import {playableCards,actionLog} from './presentation.mjs?v=30';
 import {sound,unlockSound,isMuted,setMuted} from './sound.mjs?v=30';
+import {eligibleClose,closeCounts} from './close-pool13.mjs?v=31';
 const $=s=>document.querySelector(s),names=['あなた','レオン','ルビー','セレーネ'],suits=['♠','♥','♦','♣'],ranks=['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
 let state=null,scenario=null,reward=null,selected=new Set(),busy=false,autoPassing=false,history=[],ticket=0,settled=false,bet=1000,credits=100000,transitioning=false,speed=1;
 try{const v=Number(localStorage.getItem('df-speed'));if([1,1.5,2].includes(v))speed=v}catch{}
 const storyImages=['comic-leon10.webp','comic-ruby10.webp','comic-selene10.webp','decree7.webp'].map(src=>{const img=new Image();img.src='./'+src;return img});
-const allowed=bank.filter(x=>x.cap?.status==='certified'&&x.version===VERSION&&x.cpu===CPU_VERSION&&x.strict?.runs===100&&x.strict?.matches===100&&x.strict?.seed===48871&&x.strict?.deviation===.25&&x.robust?.score===1&&x.robust?.policies?.length===3&&x.robust.policies.every(Boolean));const ready=[1,2,3,4].every(r=>allowed.filter(x=>x.target===r).length===2000);
+const certified=bank.filter(x=>x.cap?.status==='certified'&&x.version===VERSION&&x.cpu===CPU_VERSION&&x.strict?.runs===100&&x.strict?.matches===100&&x.strict?.seed===48871&&x.strict?.deviation===.25&&x.robust?.score===1&&x.robust?.policies?.length===3&&x.robust.policies.every(Boolean));const allowed=certified.filter(eligibleClose);const ready=[1,2,3,4].every(r=>certified.filter(x=>x.target===r).length===2000&&closeCounts[r-1]>0&&allowed.filter(x=>x.target===r).length===closeCounts[r-1]);
 const pause=ms=>new Promise(r=>setTimeout(r,ms/speed)),fmt=n=>n.toLocaleString('ja-JP'),random=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
 const settings=document.createElement('div');settings.className='settings';settings.innerHTML='<button type="button" id="soundToggle" aria-label="効果音切替"></button><button type="button" id="speedToggle" aria-label="演出速度切替"></button>';$('.summary').after(settings);
 function refreshSettings(){$('#soundToggle').textContent=isMuted()?'音 OFF':'音 ON';$('#soundToggle').setAttribute('aria-pressed',String(!isMuted()));$('#speedToggle').textContent='速度 ×'+speed;document.documentElement.style.setProperty('--speed',speed);}
