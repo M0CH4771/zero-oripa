@@ -1,0 +1,30 @@
+[
+  {
+    "rank": 1,
+    "count": 1000,
+    "newCount": 0,
+    "patterns": 645,
+    "nodes": 0
+  },
+  {
+    "rank": 2,
+    "count": 1000,
+    "newCount": 937,
+    "patterns": 23,
+    "nodes": 127621995
+  },
+  {
+    "rank": 3,
+    "count": 1000,
+    "newCount": 0,
+    "patterns": 192,
+    "nodes": 0
+  },
+  {
+    "rank": 4,
+    "count": 1000,
+    "newCount": 331,
+    "patterns": 203,
+    "nodes": 12684539
+  }
+]
