@@ -1,0 +1,38 @@
+[
+  {
+    "rank": 1,
+    "count": 3000,
+    "newCount": 1001,
+    "patterns": 645,
+    "searchProofNodes": 0,
+    "earlyCapCount": 0,
+    "independentProofNodes": 0
+  },
+  {
+    "rank": 2,
+    "count": 3000,
+    "newCount": 2000,
+    "patterns": 38,
+    "searchProofNodes": 245425564,
+    "earlyCapCount": 126,
+    "independentProofNodes": 5364470
+  },
+  {
+    "rank": 3,
+    "count": 3000,
+    "newCount": 1793,
+    "patterns": 317,
+    "searchProofNodes": 181992471,
+    "earlyCapCount": 131,
+    "independentProofNodes": 61564182
+  },
+  {
+    "rank": 4,
+    "count": 3000,
+    "newCount": 1987,
+    "patterns": 322,
+    "searchProofNodes": 67956676,
+    "earlyCapCount": 0,
+    "independentProofNodes": 67956676
+  }
+]

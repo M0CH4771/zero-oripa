@@ -1,7 +1,8 @@
 import {start,legal,step,cpu,label,shape,simulate,VERSION,CPU_VERSION} from './engine13.mjs?v=24';
 import {bank} from './bank13-certified.mjs?v=24';
-import {eligibleClose,closeAdditions} from './close-pool13.mjs?v=32';
+import {eligibleClose,closeAdditions} from './close-pool13.mjs?v=33';
 import {proof} from './proof13.mjs?v=24';
+import {proofEarlyCap} from './proof-early-cap13.mjs?v=33';
 const $=s=>document.querySelector(s);let state=null,scenario=null,selected=new Set(),busy=false,history=[],ticket=0;
 const names=['あなた','CPU 1','CPU 2','CPU 3'];
 const cards=a=>a.map(label).join(' ');
@@ -23,4 +24,4 @@ $('#start').onclick=()=>{let cap=Number($('#target').value),pool=approved.filter
 $('#play').onclick=()=>{if(!busy&&state?.turn===0){act([...selected]);advance(ticket)}};
 $('#pass').onclick=()=>{if(!busy&&state?.turn===0){act([]);advance(ticket)}};
 $('#sort').onchange=draw;
-$('#verify').onclick=async()=>{if(!scenario)return;$('#verify').disabled=true;$('#proof').textContent='再検証中…';await pause(20);let v=proof(scenario.hands,scenario.starter,scenario.target,200000);$('#proof').textContent=v.status==='certified'?'上振れなし：全探索証明済み（'+v.nodes.toLocaleString()+'状態）':'検証未完了または反例あり';$('#verify').disabled=false};
+$('#verify').onclick=async()=>{if(!scenario)return;$('#verify').disabled=true;$('#proof').textContent='再検証中…';await pause(20);let v=(scenario.cap.method==='early-cap'?proofEarlyCap:proof)(scenario.hands,scenario.starter,scenario.target,200000);$('#proof').textContent=v.status==='certified'?'上振れなし：全探索証明済み（'+v.nodes.toLocaleString()+'状態）':'検証未完了または反例あり';$('#verify').disabled=false};
