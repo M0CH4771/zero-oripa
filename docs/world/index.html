@@ -1,5 +1,5 @@
 <!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ZERO WORLD | ZERO ORIPA</title>
-<style>
+<link rel=stylesheet href="jewels.css"><style>
 *{box-sizing:border-box}body{margin:0;color:white;background:radial-gradient(ellipse at 50% 40%,var(--sky),#070821 74%);font: bold 15px system-ui;min-height:100svh;display:grid;place-items:center;--a:#54faff;--sky:#143575}main{width:min(96vw,60svh,540px);min-width:min(320px,96vw);text-align:center;padding:10px 0;container-type:inline-size}header,section,footer{display:flex;align-items:center;justify-content:space-between}a,button{color:inherit;font:inherit;text-decoration:none;touch-action:manipulation;cursor:pointer}button,a{border:1px solid #ffffff40;background:#141535;border-radius:24px;padding:8px 13px;font-size:13px}strong{font:italic 1000 6cqw Arial;letter-spacing:-1px;text-shadow:0 3px #473495}em{color:var(--a)}h1{font:1000 7cqw Arial;margin:5px 0 10px;letter-spacing:-1px}nav{display:flex;justify-content:center;gap:6px;margin-top:13px}nav i{height:4px;width:19%;border-radius:5px;background:#ffffff30}nav .on{background:var(--a);box-shadow:0 0 10px var(--a)}
 article{display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr);gap:1%;padding:2%;aspect-ratio:1;background:#090d2f;border:2px solid var(--a);box-shadow:0 6px 0 #302872,0 0 25px #6b6aff66;border-radius:6%;position:relative}
 .cell{min-width:0;min-height:0;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff32,transparent 55%),var(--c);border-radius:22%;border:1px solid #ffffff60;box-shadow:inset 0 -4px #03072b55;font:1000 5cqw Arial;text-shadow:0 2px 2px #1116;position:relative}
@@ -8,59 +8,73 @@ article{display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr);gap:1%;padding:2%
 #scene{grid-area:2/2/6/6;border-radius:10%;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 65%,var(--a),var(--sky) 59%,#110934);display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:6% 0;isolation:isolate}
 #city{position:absolute;inset:0;z-index:-1}#city svg{width:100%;height:100%}small{font-size:12px;color:#d2deff;letter-spacing:1px}#die{width:21cqw;aspect-ratio:1;background:linear-gradient(135deg,white,#c9ecff);border-radius:22%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:2.6cqw;box-shadow:0 1.5cqw #7797cb,0 3cqw 5cqw #12122c99,0 0 6cqw white;transform:rotate(-10deg);place-items:center}#die b{background:#191d53;border-radius:50%;width:75%;aspect-ratio:1;box-shadow:inset 1px 2px 2px #0008}#msg{font-size:4cqw;text-shadow:0 2px 4px black;min-height:6cqw}
 section{padding:17px 4px 10px}section div{flex:1;border-right:1px solid #ffffff25}section div:last-child{border:0}output{display:block;font:1000 6cqw Arial;color:var(--a)}#score{color:#ffdf60}#roll{width:96%;background:linear-gradient(#fff6a5,#ffb511);color:#431d02;box-shadow:0 5px #c25908,0 7px 25px #ff9c1733;border:2px solid #fff398;font:1000 5cqw system-ui;padding:2.4cqw;border-radius:40px}#roll:disabled{filter:saturate(.4)}footer{padding:15px 2% 0}dialog{color:white;background:#15183d;border:1px solid var(--a);border-radius:20px;width:min(92vw,410px);text-align:center}dialog::backdrop{background:#03051acc;backdrop-filter:blur(5px)}p{text-align:left;line-height:1.7}#help div{display:flex;align-items:center;gap:10px;text-align:left;margin:5px}#help svg{width:32px;height:32px}#help{max-height:90svh}h2{color:var(--a)}
+
+body{background:#05081d;isolation:isolate}body:before{content:"";position:fixed;inset:-5%;background:linear-gradient(#03041566,#050618ed),var(--atlas) var(--x) center/300% 100%;filter:blur(12px);z-index:-2}
+main{width:min(95vw,56svh,530px)}header strong,h1,#total{font-family:Georgia,serif;font-weight:900;letter-spacing:.02em;color:#ffe5a1;text-shadow:0 2px #994409,0 4px 10px #03000a}header em{color:white}h1{font-size:6.2cqw;margin:7px 0 12px}nav{margin-top:9px}nav i{height:3px}
+article{border:3px solid #ffe4a2;background:linear-gradient(145deg,#7a4615,#28162d 22%,#09122d 73%,#83401a);box-shadow:inset 0 0 0 2px #884319,0 3px #bd792b,0 7px #50250b,0 12px 28px #03000c;gap:1.2%;padding:2.2%}
+.cell{background:radial-gradient(ellipse at bottom,color-mix(in srgb,var(--c) 52%,#080825),#070925 75%);border:1px solid color-mix(in srgb,var(--c) 55%,white);box-shadow:inset 0 0 0 2px #ffffff15,0 2px 0 #0009}
+.item{display:block;width:95%;aspect-ratio:1;background:var(--items) no-repeat;background-size:300% 300%;mix-blend-mode:screen}
+#help .item{width:36px;flex:none}.fox{display:none}.current{outline:2px solid #fff9a1;background:#080623;box-shadow:0 0 15px 3px #ffb700}.current>.item{visibility:hidden}.current:after{display:none}.current .fox{display:grid;position:absolute;inset:-18% -8% 0;place-items:center;animation:hop .15s;filter:drop-shadow(0 2px 3px #000);border-radius:40%;overflow:hidden}.fox .item{mask-image:radial-gradient(ellipse,#000 57%,transparent 76%)}
+#scene{border:2px solid #ffdf91;border-radius:7%;padding:0}#city{background:linear-gradient(#020421a8,transparent 24%,transparent 69%,#030520c9 90%),var(--atlas) var(--x) center/300% 100%;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.07)}}#stage{margin-top:4%;background:#050722c9;padding:4px 12px;border-radius:20px;border:1px solid #ffeca677;color:#ffecb2}#msg{width:100%;padding:3% 0;background:linear-gradient(90deg,transparent,#100a24d9,transparent);font-size:3.7cqw;color:#fff4bf}
+#space{position:absolute;bottom:21%;perspective:80cqw;transform:rotate(-9deg)}#die{width:14cqw;height:14cqw;display:block;position:relative;background:none;box-shadow:none;padding:0;transform-style:preserve-3d}
+.side{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;padding:9%;border-radius:15%;background:linear-gradient(135deg,#fff,#fff5c9 60%,#ffc464);border:2px solid #fff8d9;box-shadow:inset 0 0 0 1px #c58c37,0 0 1px #bd8626;transform:rotateX(-16deg) rotateY(20deg) translateZ(7cqw);backface-visibility:hidden}
+#space{transform:rotate(-7deg) rotateX(-17deg) rotateY(21deg);transform-style:preserve-3d}
+.side:nth-child(1){transform:translateZ(7cqw)}.side:nth-child(2){transform:rotateY(90deg) translateZ(7cqw)}.side:nth-child(3){transform:rotateX(-90deg) translateZ(7cqw)}.side:nth-child(4){transform:rotateX(90deg) translateZ(7cqw)}.side:nth-child(5){transform:rotateY(-90deg) translateZ(7cqw)}.side:nth-child(6){transform:rotateY(180deg) translateZ(7cqw)}#die .side:first-child b{background:#db1936;width:125%}
+#prize{position:absolute;inset:0;opacity:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(#050217,#040319db 52%,transparent 76%);pointer-events:none}#prize .item{width:29cqw}#prize strong{color:#ffe470;font-size:9cqw;text-shadow:0 3px #933806,0 0 14px #ff9500}.spark{position:absolute;left:50%;top:48%;width:2cqw;height:3cqw;background:#fff7a3;clip-path:polygon(50% 0,62% 40%,100% 50%,62% 60%,50% 100%,38% 60%,0 50%,38% 40%)}
+#trophy{width:130px;margin:auto}#end{background:radial-gradient(ellipse at top,#5a3214,#0c0a24 65%);border:2px solid #ffdb80}#total{font-size:36px}section{margin:16px 0 10px;background:#080b24ca;padding:9px 0;border:1px solid #fff2;border-radius:16px}#roll{background:linear-gradient(#fff6c7,#ffce51 45%,#ffa50b 50%,#ffdb57);border-color:#fff1a9;box-shadow:inset 0 0 0 2px #cf7616,0 4px #a44c09,0 5px 20px #ffa20a4a}
 </style>
 <main><header><a href="../#home">ロビー</a><strong>ZERO <em>WORLD</em></strong><button id=rules>遊び方</button></header><nav></nav><h1></h1>
-<article><div id=scene><div id=city></div><small id=stage></small><div id=die></div><div id=msg aria-live=polite></div></div></article>
+<article><div id=scene><div id=city></div><small id=stage></small><div id=space><div id=die></div></div><div id=prize></div><div id=msg aria-live=polite></div></div></article>
 <section><div><small>残りダイス</small><output id=left></output></div><div><small>獲得コイン</small><output id=score></output></div><div><small>獲得倍率</small><output id=mult></output></div></section>
 <button id=roll>ダイスを振る</button><footer><small>無料デモ・残高反映なし</small><button id=auto>オート OFF</button></footer></main>
-<dialog id=help><h2>遊び方</h2><p>赤いピンが時計回りに進みます。12投で3つの街を巡ろう。左上のゲートを通過すると次の街へ。街ごとに基本報酬が上がります。</p><aside></aside><form method=dialog><button>閉じる</button></form></dialog>
-<dialog id=end><small>ZERO WORLD</small><h2>今回の獲得コイン</h2><h1 id=total></h1><div id=detail></div><p>試遊専用のスコアです。換金・景品交換はできません。</p><button id=again>もう一度遊ぶ</button> <a href="../#home">ロビー</a></dialog>
+<dialog id=help><h2>遊び方</h2><p>白いキツネが時計回りに進みます。12投で3つの街を巡ろう。左上のゲートを通過すると次の街へ。街ごとに基本報酬が上がります。</p><aside></aside><form method=dialog><button>閉じる</button></form></dialog>
+<dialog id=end><small>ZERO WORLD</small><div id=trophy></div><h2>今回の獲得コイン</h2><h1 id=total></h1><div id=detail></div><p>試遊専用のスコアです。換金・景品交換はできません。</p><button id=again>もう一度遊ぶ</button> <a href="../#home">ロビー</a></dialog>
 <script>
 const $=s=>document.querySelector(s),wait=t=>new Promise(r=>setTimeout(r,t)),rand=n=>Math.floor(Math.random()*n)
 const names=['CENTRAL CITY','ROYAL PALACE','GOLDEN HEAVEN'],colors=['#54faff','#ff97f1','#ffe05c'],sky=['#143575','#691b88','#aa4a14']
-const icons=[
-'<path fill="#ffde66" d="M6 34V15Q20 -6 34 15V34H28V16Q20 5 12 16V34Z"/><path fill="white" d="M14 22H21V18L27 25L21 32V28H14Z"/>',
-'<circle cx="20" cy="21" r="16" fill="#ed910d"/><circle cx="20" cy="18" r="14" fill="#ffda30" stroke="#fff5a1" stroke-width="3"/><path fill="#d88305" d="M20 7L23 15L31 15L25 21L27 29L20 24L13 29L15 21L9 15L17 15Z"/>',
-'<rect x="4" y="10" width="32" height="24" rx="5" fill="#e34335" stroke="#ffda50" stroke-width="3"/><path stroke="#ffda50" stroke-width="4" d="M11 11V33M29 11V33M4 21H36"/><rect x="16" y="17" width="8" height="10" rx="2" fill="#fff5a7"/>',
-...['×↑','?','+1','»'].map(t=>'<text x="20" y="29" text-anchor="middle" font-size="25" fill="white">'+t+'</text>'),
-'<path fill="#ffdf44" stroke="#fff69d" stroke-width="2" d="M7 29L3 10L13 18L20 5L27 18L37 10L33 29Z M8 34H32"/><path fill="#ff3761" d="M20 15L24 21L20 27L16 21Z"/>']
-const icon=k=>'<svg viewBox="0 0 40 40">'+icons[k]+'</svg>'
+const icon=k=>'<i class="item" style="background-position:'+k%3*50+'% '+Math.floor(k/3)*50+'%"></i>'
 $('aside').innerHTML=['ゲート　通過で街を進む・100枚','コイン　50枚','宝箱　100・200・500枚','倍率　以降の報酬＋1倍（最大5倍）','チャンス　30〜300枚','追加ダイス　残り＋1投','急行　3マス先のイベントへ','王冠　400枚'].map((t,k)=>'<div>'+icon(k)+t+'</div>').join('')+'<p>枚数は基本値 × 街の番号 × 獲得倍率。最終の街では周回できます。</p>'
 let pos,level,money,boost,rolls,busy,automatic,timer,tiles
 const cells=Array.from({length:20},(_,i)=>{let e=document.createElement('div');e.className='cell';e.style.gridArea=(i<=5?1:i<=10?i-4:i<=15?6:21-i)+' / '+(i<=5?i+1:i<=10?6:i<=15?16-i:1);$('article').append(e);return e})
 function draw(){
 document.body.style.setProperty('--a',colors[level]);document.body.style.setProperty('--sky',sky[level]);$('h1').textContent=names[level];$('nav').innerHTML=names.map((_,i)=>'<i class="'+(i<=level?'on':'')+'"></i>').join('');$('#stage').textContent='STAGE 0'+(level+1)+' / 03'
 tiles=[0,1,4,2,5,3,1,6,4,1,2,3,1,5,4,7,1,2,6,1]
-if(level)tiles[2]=7;if(level===2)tiles[12]=2
-cells.forEach((e,i)=>{let k=tiles[i];e.style.setProperty('--c',['#783fee','#116cc2','#be3459','#a438dd','#543ec1','#009f91','#2562e7','#ce770e'][k]);e.innerHTML=icon(k)})
-let art='<svg viewBox="0 0 240 240"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#101442" stop-opacity="0"/><stop offset="1" stop-color="#070b33"/></linearGradient></defs>'
-for(let i=0;i<54;i++)art+='<circle cx="'+rand(240)+'" cy="'+rand(130)+'" r="'+(rand(3)+1)/2+'" fill="white"/>'
-for(let i=0;i<13;i++){let x=i*20-8,y=88+rand(75);art+='<g transform="translate('+x+' '+y+')"><rect width="19" height="160" fill="#151752"/><path fill="'+colors[level]+'" d="'+(level?'M-2 0L10 -34L21 0Z':'M8 0V-19H10V0Z')+'"/>';for(let j=0;j<18;j++)if(rand(3))art+='<rect x="'+(3+j%3*5)+'" y="'+(5+7*Math.floor(j/3))+'" width="2" height="4" fill="'+colors[level]+'"/>';art+='</g>'}
-$('#city').innerHTML=art+'<rect y="140" width="240" height="100" fill="url(#g)"/></svg>'
+if(level===1)tiles=[0,2,7,4,3,1,5,2,6,3,7,1,4,5,2,3,1,7,4,2]
+if(level===2)tiles=[0,7,2,5,4,7,3,2,1,6,7,3,2,4,5,7,2,3,7,2]
+cells.forEach((e,i)=>{let k=tiles[i];e.style.setProperty('--c',['#783fee','#116cc2','#be3459','#a438dd','#543ec1','#009f91','#2562e7','#ce770e'][k]);e.innerHTML=icon(k)+'<span class="fox">'+icon(8)+'</span>'})
+document.body.style.setProperty('--x',level*50+'%')
 }
 function hud(){cells.forEach((e,i)=>e.classList.toggle('current',i===pos));$('#left').value=rolls;$('#score').value=money.toLocaleString();$('#mult').value='×'+boost}
-function face(n){$('#die').innerHTML=['','5','19','159','1379','13579','134679'][n].split('').map(i=>'<b style="grid-area:'+Math.ceil(i/3)+' / '+((i-1)%3+1)+'"></b>').join('')}
+const angles=['','0deg,0deg','0deg,-90deg','90deg,0deg','-90deg,0deg','0deg,90deg','0deg,180deg']
+function orient(n){let [x,y]=angles[n].split(',');return 'rotateX('+x+') rotateY('+y+')'}
+$('#die').innerHTML=angles.slice(1).map((_,i)=>'<div class="side">'+['5','19','159','1379','13579','134679'][i].split('').map(j=>'<b style="grid-area:'+Math.ceil(j/3)+' / '+((j-1)%3+1)+'"></b>').join('')+'</div>').join('')
+function face(n){$('#die').style.transform=orient(n)}
+function burst(k,title){
+let p=$('#prize');p.innerHTML=icon(k)+'<strong>'+title+'</strong>';p.getAnimations().forEach(a=>a.cancel());p.animate([{opacity:0,transform:'scale(.35)'},{opacity:1,transform:'scale(1.1)',offset:.2},{opacity:1,transform:'scale(1)',offset:.83},{opacity:0,transform:'translateY(-12%)'}],k===7||k===2?1550:1050)
+for(let j=0;j<22;j++){let e=document.createElement('i');e.className='spark';$('#scene').append(e);let a=j*2.4;e.animate([{transform:'scale(.1)'},{opacity:1,offset:.35},{transform:'translate('+Math.cos(a)*34+'cqw,'+Math.sin(a)*34+'cqw) rotate(330deg)',opacity:0}],700+rand(450)).onfinish=()=>e.remove()}
+}
+
 function say(t){$('#msg').textContent=t}
-function auto(v){clearTimeout(timer);automatic=v;$('#auto').textContent='オート '+(v?'ON':'OFF');if(v&&!busy&&rolls)timer=setTimeout(play,850)}
+function auto(v){clearTimeout(timer);automatic=v;$('#auto').textContent='オート '+(v?'ON':'OFF');if(v&&!busy&&rolls)timer=setTimeout(play,330)}
 function reset(){pos=level=money=0;boost=1;rolls=12;busy=false;auto(false);draw();hud();face(5);say('ゲートからスタート');$('#roll').disabled=false}
-function reward(t,n){let a=n*(level+1)*boost;money+=a;say(t+' ＋'+a.toLocaleString());hud()}
+function reward(t,n){let a=n*(level+1)*boost;money+=a;burst(tiles[pos],"+"+a.toLocaleString());$("#score").animate([{transform:"scale(1.25)"},{transform:"none"}],400);say(t+' ＋'+a.toLocaleString());hud()}
 async function move(n){for(let i=0;i<n;i++){pos=(pos+1)%20;hud();await wait(155);if(!pos){reward('ゲート',100);await wait(500);if(level<2){level++;draw();$('article').animate([{transform:'scale(.72) rotate(-10deg)',opacity:.2},{transform:'none',opacity:1}],550);say(names[level]);await wait(850);if(i===n-1)say(names[level]+ " 到達")}}}}
 async function play(){
 if(busy||!rolls)return
 if($('#help').open){auto(false);return}
 busy=true;clearTimeout(timer);$('#roll').disabled=true;rolls--;hud();say('ROLLING…')
 let n=1+rand(6)
-$('#die').animate(['rotate(-10deg)','translate(25%,-38%) rotate(180deg) scale(1.2)','translate(-18%,15%) rotate(320deg)','translate(0,-10%) rotate(350deg)','rotate(350deg)'],620)
-for(let i=0;i<7;i++){face(1+rand(6));await wait(72)}face(n);say(n+' マス進む');await wait(300);await move(n)
+$('#die').animate([$('#die').style.transform,'translateY(-18cqw) rotateX(240deg) rotateY(225deg) scale(1.38)','translateY(1cqw) rotateX(360deg) rotateY(360deg)','translateY(-3cqw) '+orient(n),orient(n)],{duration:820,easing:'ease-out'});face(n);await wait(820);say(n+' マス進む');await wait(300);await move(n)
 let k=tiles[pos]
 if(k===6){say('急行 ＋3マス');await wait(500);await move(3);k=tiles[pos]}
 if(k===1)reward('コイン',50)
-if(k===2||k===7){let e=cells[pos];e.style.zIndex=5;e.animate(['none','translate('+($('#scene').offsetLeft+$('#scene').offsetWidth/2-e.offsetLeft-e.offsetWidth/2)+'px,'+($('#scene').offsetTop+$('#scene').offsetHeight/2-e.offsetTop-e.offsetHeight/2)+'px) scale(2.4)','none'],900);await wait(850);e.style.zIndex='';reward(k===2?'宝箱':'王冠',k===2?[100,200,500][rand(3)]:400)}
-if(k===3){boost=Math.min(5,boost+1);say('獲得倍率 ×'+boost)}
+if(k===2||k===7){reward(k===2?'宝箱':'王冠',k===2?[100,200,500][rand(3)]:400)}
+if(k===3){boost=Math.min(5,boost+1);burst(3,'×'+boost);say('獲得倍率 ×'+boost)}
 if(k===4)reward('チャンス',(rand(10)+1)*30)
-if(k===5){rolls++;say('ダイス ＋1投')}
-hud();await wait(420);busy=false
-if(!rolls){auto(false);$('#total').textContent=money.toLocaleString()+' C';$('#detail').textContent=names[level]+' ・ ×'+boost;$('#end').showModal()}else{$('#roll').disabled=false;auto(automatic)}
+if(k===5){rolls++;burst(5,"+1 ROLL");say('ダイス ＋1投')}
+hud();await wait(k===2||k===7?1550:1050);busy=false
+if(!rolls){auto(false);$('#total').textContent=money.toLocaleString()+' C';$('#detail').textContent=names[level]+' ・ ×'+boost;$('#trophy').innerHTML=icon(7);$('#end').showModal()}else{$('#roll').disabled=false;auto(automatic)}
 }
 $('#rules').onclick=()=>{auto(false);$('#help').showModal()};$('#roll').onclick=play;$('#auto').onclick=()=>auto(!automatic);$('#end').oncancel=e=>e.preventDefault();$('#again').onclick=()=>{$('#end').close();reset()};reset()
 </script></html>
