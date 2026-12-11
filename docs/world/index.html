@@ -23,7 +23,7 @@ article{border:3px solid #ffe4a2;background:linear-gradient(145deg,#7a4615,#2816
 .side:nth-child(1){transform:translateZ(7cqw)}.side:nth-child(2){transform:rotateY(90deg) translateZ(7cqw)}.side:nth-child(3){transform:rotateX(-90deg) translateZ(7cqw)}.side:nth-child(4){transform:rotateX(90deg) translateZ(7cqw)}.side:nth-child(5){transform:rotateY(-90deg) translateZ(7cqw)}.side:nth-child(6){transform:rotateY(180deg) translateZ(7cqw)}#die .side:first-child b{background:#db1936;width:125%}
 #prize{position:absolute;inset:0;opacity:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(#050217,#040319db 52%,transparent 76%);pointer-events:none}#prize .item{width:29cqw}#prize strong{color:#ffe470;font-size:9cqw;text-shadow:0 3px #933806,0 0 14px #ff9500}.spark{position:absolute;left:50%;top:48%;width:2cqw;height:3cqw;background:#fff7a3;clip-path:polygon(50% 0,62% 40%,100% 50%,62% 60%,50% 100%,38% 60%,0 50%,38% 40%)}
 #trophy{width:130px;margin:auto}#end{background:radial-gradient(ellipse at top,#5a3214,#0c0a24 65%);border:2px solid #ffdb80}#total{font-size:36px}section{margin:16px 0 10px;background:#080b24ca;padding:9px 0;border:1px solid #fff2;border-radius:16px}#roll{background:linear-gradient(#fff6c7,#ffce51 45%,#ffa50b 50%,#ffdb57);border-color:#fff1a9;box-shadow:inset 0 0 0 2px #cf7616,0 4px #a44c09,0 5px 20px #ffa20a4a}
-</style>
+#scene{cursor:pointer;touch-action:manipulation}</style>
 <main><header><a href="../#home">ロビー</a><strong>ZERO <em>WORLD</em></strong><button id=rules>遊び方</button></header><nav></nav><h1></h1>
 <article><div id=scene><div id=city></div><small id=stage></small><div id=space><div id=die></div></div><div id=prize></div><div id=msg aria-live=polite></div></div></article>
 <section><div><small>残りダイス</small><output id=left></output></div><div><small>獲得コイン</small><output id=score></output></div><div><small>獲得倍率</small><output id=mult></output></div></section>
@@ -50,22 +50,37 @@ const angles=['','0deg,0deg','0deg,-90deg','90deg,0deg','-90deg,0deg','0deg,90de
 function orient(n){let [x,y]=angles[n].split(',');return 'rotateX('+x+') rotateY('+y+')'}
 $('#die').innerHTML=angles.slice(1).map((_,i)=>'<div class="side">'+['5','19','159','1379','13579','134679'][i].split('').map(j=>'<b style="grid-area:'+Math.ceil(j/3)+' / '+((j-1)%3+1)+'"></b>').join('')+'</div>').join('')
 function face(n){$('#die').style.transform=orient(n)}
+async function tumble(n){
+ const die=$('#die'), start=performance.now(), h=die.offsetWidth||60
+ const x=parseFloat(angles[n]), y=parseFloat(angles[n].split(',')[1])
+ const old=die.style.transform.match(/-?[0-9]+(?=deg)/g)||[0,0]
+ try{
+  while(true){
+   const t=Math.min(1,(performance.now()-start)/850)
+   if(t>=1)break
+   const u=1-(1-t)**2, bounce=t<.72?Math.sin(Math.PI*t/.72):.24*Math.sin(Math.PI*(t-.72)/.28)
+   die.style.transform='translate3d('+(.35*h*Math.sin(t*2*Math.PI))+'px,'+(-h*1.25*bounce)+'px,0) rotateX('+(Number(old[0])*(1-u)+(720+x)*u)+'deg) rotateY('+(Number(old[1])*(1-u)+(720+y)*u)+'deg) scale('+(1+.28*bounce)+')'
+   await wait(16)
+  }
+ }finally{face(n)}
+}
+function fx(el,frames,duration){try{return el.animate(frames,duration)}catch{return null}}
 function burst(k,title){
-let p=$('#prize');p.innerHTML=icon(k)+'<strong>'+title+'</strong>';p.getAnimations().forEach(a=>a.cancel());p.animate([{opacity:0,transform:'scale(.35)'},{opacity:1,transform:'scale(1.1)',offset:.2},{opacity:1,transform:'scale(1)',offset:.83},{opacity:0,transform:'translateY(-12%)'}],k===7||k===2?1550:1050)
-for(let j=0;j<22;j++){let e=document.createElement('i');e.className='spark';$('#scene').append(e);let a=j*2.4;e.animate([{transform:'scale(.1)'},{opacity:1,offset:.35},{transform:'translate('+Math.cos(a)*34+'cqw,'+Math.sin(a)*34+'cqw) rotate(330deg)',opacity:0}],700+rand(450)).onfinish=()=>e.remove()}
+let p=$('#prize');p.innerHTML=icon(k)+'<strong>'+title+'</strong>';p.getAnimations?.().forEach(a=>a.cancel());fx(p,[{opacity:0,transform:'scale(.35)'},{opacity:1,transform:'scale(1.1)',offset:.2},{opacity:1,transform:'scale(1)',offset:.83},{opacity:0,transform:'translateY(-12%)'}],k===7||k===2?1550:1050)
+for(let j=0;j<22;j++){let e=document.createElement('i');e.className='spark';$('#scene').append(e);let a=j*2.4;let animation=fx(e,[{transform:'scale(.1)'},{opacity:1,offset:.35},{transform:'translate('+Math.cos(a)*34+'cqw,'+Math.sin(a)*34+'cqw) rotate(330deg)',opacity:0}],700+rand(450));if(animation)animation.onfinish=()=>e.remove();else e.remove()}
 }
 
 function say(t){$('#msg').textContent=t}
 function auto(v){clearTimeout(timer);automatic=v;$('#auto').textContent='オート '+(v?'ON':'OFF');if(v&&!busy&&rolls)timer=setTimeout(play,330)}
 function reset(){pos=level=money=0;boost=1;rolls=12;busy=false;auto(false);draw();hud();face(5);say('ゲートからスタート');$('#roll').disabled=false}
-function reward(t,n){let a=n*(level+1)*boost;money+=a;burst(tiles[pos],"+"+a.toLocaleString());$("#score").animate([{transform:"scale(1.25)"},{transform:"none"}],400);say(t+' ＋'+a.toLocaleString());hud()}
-async function move(n){for(let i=0;i<n;i++){pos=(pos+1)%20;hud();await wait(155);if(!pos){reward('ゲート',100);await wait(500);if(level<2){level++;draw();$('article').animate([{transform:'scale(.72) rotate(-10deg)',opacity:.2},{transform:'none',opacity:1}],550);say(names[level]);await wait(850);if(i===n-1)say(names[level]+ " 到達")}}}}
+function reward(t,n){let a=n*(level+1)*boost;money+=a;burst(tiles[pos],"+"+a.toLocaleString());fx($("#score"),[{transform:"scale(1.25)"},{transform:"none"}],400);say(t+' ＋'+a.toLocaleString());hud()}
+async function move(n){for(let i=0;i<n;i++){pos=(pos+1)%20;hud();await wait(155);if(!pos){reward('ゲート',100);await wait(500);if(level<2){level++;draw();fx($('article'),[{transform:'scale(.72) rotate(-10deg)',opacity:.2},{transform:'none',opacity:1}],550);say(names[level]);await wait(850);if(i===n-1)say(names[level]+ " 到達")}}}}
 async function play(){
 if(busy||!rolls)return
 if($('#help').open){auto(false);return}
-busy=true;clearTimeout(timer);$('#roll').disabled=true;rolls--;hud();say('ROLLING…')
+try{busy=true;clearTimeout(timer);$('#roll').disabled=true;rolls--;hud();say('ROLLING…')
 let n=1+rand(6)
-$('#die').animate([$('#die').style.transform,'translateY(-18cqw) rotateX(240deg) rotateY(225deg) scale(1.38)','translateY(1cqw) rotateX(360deg) rotateY(360deg)','translateY(-3cqw) '+orient(n),orient(n)],{duration:820,easing:'ease-out'});face(n);await wait(820);say(n+' マス進む');await wait(300);await move(n)
+await tumble(n);say(n+' マス進む');await wait(400);await move(n)
 let k=tiles[pos]
 if(k===6){say('急行 ＋3マス');await wait(500);await move(3);k=tiles[pos]}
 if(k===1)reward('コイン',50)
@@ -73,8 +88,8 @@ if(k===2||k===7){reward(k===2?'宝箱':'王冠',k===2?[100,200,500][rand(3)]:400
 if(k===3){boost=Math.min(5,boost+1);burst(3,'×'+boost);say('獲得倍率 ×'+boost)}
 if(k===4)reward('チャンス',(rand(10)+1)*30)
 if(k===5){rolls++;burst(5,"+1 ROLL");say('ダイス ＋1投')}
-hud();await wait(k===2||k===7?1550:1050);busy=false
+hud();await wait(k===2||k===7?1550:1050)}finally{busy=false
 if(!rolls){auto(false);$('#total').textContent=money.toLocaleString()+' C';$('#detail').textContent=names[level]+' ・ ×'+boost;$('#trophy').innerHTML=icon(7);$('#end').showModal()}else{$('#roll').disabled=false;auto(automatic)}
-}
-$('#rules').onclick=()=>{auto(false);$('#help').showModal()};$('#roll').onclick=play;$('#auto').onclick=()=>auto(!automatic);$('#end').oncancel=e=>e.preventDefault();$('#again').onclick=()=>{$('#end').close();reset()};reset()
+}}
+$('#rules').onclick=()=>{auto(false);$('#help').showModal()};$('#scene').onclick=play;$('#roll').onclick=play;$('#auto').onclick=()=>auto(!automatic);$('#end').oncancel=e=>e.preventDefault();$('#again').onclick=()=>{$('#end').close();reset()};reset()
 </script></html>
